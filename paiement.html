@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paiement - KnowDo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Paiement</h1>
+
+  <p>Envoyez exactement <strong>10 USDT</strong> à cette adresse TRC-20 :</p>
+  <p style="font-weight:bold; color:blue; word-break: break-all;">TBJu8nePFkwXY5BVfGXgZ1NMVrSEYQwnXU</p>
+
+  <form id="paymentForm">
+    <button type="submit">Envoyer la preuve</button>
+  </form>
+
+  <p id="status"></p>
+
+  <script>
+    const form = document.getElementById('paymentForm');
+    const status = document.getElementById('status');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const fileInput = document.getElementById('preuve');
+      if (fileInput.files.length === 0) {
+        status.innerText = "Veuillez choisir une image de preuve.";
+        return;
+      }
+
+      const file = fileInput.files[0];
+      status.innerText = Preuve "${file.name}" envoyée avec succès ! Vous serez notifié après vérification.;
+
+      // Ici, tu peux envoyer le fichier au serveur avec fetch/AJAX si tu veux stocker les preuves
+      // Exemple : 
+      // const formData = new FormData(form);
+      // fetch('/upload', { method: 'POST', body: formData })
+    });
+  </script>
+</body>
+</html>
